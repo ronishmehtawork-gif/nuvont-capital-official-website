@@ -276,18 +276,21 @@ def check_page(path):
         if found:
             fail(name, f"{label}: '{found.group(0)}'")
 
-    # Registration claims: never before the certificate number is entered, always with it after.
+    # Registration claims: only when the owner has marked the fund registered (regulatory.registered)
+    # or typed the certificate number; a typed number must then appear in the footer.
     if not REGISTERED:
         if CLAIM_PATTERN.search(visible):
-            fail(name, "claims SEBI registration but no registration number is set in site.config.json")
+            fail(name, "claims SEBI registration but regulatory.registered is off and no number is set")
         if NUMBER_PATTERN.search(raw):
             fail(name, "shows a registration number but none is set in site.config.json")
     else:
         number = CONFIG["regulatory"]["registration_number"].strip()
-        if number not in visible:
+        if number and number not in visible:
             fail(name, "registered wording is on but the registration number is missing from the footer")
+        if not number and NUMBER_PATTERN.search(raw):
+            fail(name, "shows a registration number but none is set in site.config.json")
         if re.search(r"registration of the fund with sebi is in progress", visible, re.I):
-            fail(name, "still says registration is in progress although a number is set")
+            fail(name, "still says registration is in progress although the fund is marked registered")
 
     claims = " ".join(page.claim_text).strip()
     if claims:

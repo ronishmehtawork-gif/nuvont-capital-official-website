@@ -51,10 +51,12 @@ CO = CONFIG["company"]
 REG = CONFIG["regulatory"]
 PERF = CONFIG["performance"]
 
-# The fund counts as registered only once the number from the SEBI certificate is typed into
-# site.config.json. Until then every page says registration is in progress.
-REGISTERED = bool(REG["registration_number"].strip())
-if REGISTERED and not REG["registration_number"].strip().upper().startswith("IN/AIF3/"):
+# The pages use the "SEBI-registered" wording when the owner has switched on regulatory.registered
+# (Ronish, 21 Dec 2026: SEBI has approved the fund) or has typed the number from the certificate.
+# Otherwise every page says registration is in progress. The number itself is shown only when typed.
+NUMBER_SET = bool(REG["registration_number"].strip())
+REGISTERED = NUMBER_SET or bool(REG.get("registered"))
+if NUMBER_SET and not REG["registration_number"].strip().upper().startswith("IN/AIF3/"):
     raise SystemExit("regulatory.registration_number must be the Category III AIF number exactly as on "
                      "the SEBI certificate (it starts IN/AIF3/). Nothing was built.")
 
@@ -244,7 +246,7 @@ def regulatory_block():
 
 
 def fund_intro():
-    """Offerings page opening line. The Figma wording (registered) appears once a registration number is set."""
+    """Offerings page opening line. The Figma wording (registered) appears once the fund is marked registered."""
     verb = ("manages a SEBI-registered Category III Alternative Investment Fund (AIF)" if REGISTERED
             else "is setting up a Category III Alternative Investment Fund (AIF)")
     return (f"Nuvont Capital, headquartered in Mumbai, {verb} focused on generating long-term capital "
@@ -265,8 +267,8 @@ def offerings_status():
 
 
 def status_statement():
-    """Shown on the Disclaimer page only while no registration number is set."""
-    if REG["registration_number"]:
+    """Shown on the Disclaimer page only while the fund is not described as registered."""
+    if REGISTERED:
         return ""
     return ("<p>Nothing on this website should be read as a statement that the Company, "
             "or any fund or service, has been registered with or approved by the Securities "

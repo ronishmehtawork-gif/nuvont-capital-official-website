@@ -26,6 +26,8 @@
   },
   "regulatory": {
     "_note": "Type the registration number exactly as it appears on the SEBI certificate (it starts IN/AIF3/). Leave it empty until the certificate has been issued. The moment a number is here, the site changes from 'registration in progress' to the registered wording and shows the number in every footer. Do not type a number that is not on the certificate.",
+    "registered": true,
+    "registered_note": "Ronish, 21 Dec 2026: the fund is described as SEBI-registered without a number, as on the Figma board. The footer shows the number only once it is typed below. Set to false to go back to the registration in progress wording.",
     "registration_label": "",
     "registration_number": "",
     "disclosure_lines": [],
