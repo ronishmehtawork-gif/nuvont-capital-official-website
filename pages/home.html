@@ -1,0 +1,57 @@
+<section class="hero" aria-label="Introduction">
+  <div class="wrap">
+    <div class="hero-media">
+      <picture>
+        <source media="(max-width: 820px)" srcset="{{prefix}}assets/img/hero-phone.jpg" width="354" height="493">
+        <img class="hero-img" src="{{prefix}}assets/img/hero.jpg" alt="Tall glass office towers seen from street level" width="1537" height="547" fetchpriority="high">
+      </picture>
+      {{performance_card}}
+    </div>
+    <div class="hero-copy">
+      <h1>Backing the leaders of tomorrow, today.</h1>
+      <p>At Nuvont, we invest early, think long term, and act with conviction; guided by research depth and an uncompromising approach to risk.</p>
+    </div>
+  </div>
+</section>
+
+<section class="about" aria-labelledby="about-heading">
+  <div class="wrap">
+    <h2 id="about-heading">About Us</h2>
+    <p>Nuvont is an AIF Category III, high-conviction investment built on disciplined research, institutional-grade precision, and long-term compounding. We focus on uncovering high-quality small-cap businesses early in their growth cycle and backing them with conviction.</p>
+    <p>Our sector-agnostic, opportunity-driven approach is supported by deep market intelligence, active portfolio management, and robust risk controls. With a philosophy rooted in capital protection and meaningful opportunity capture, we deliver a premium, transparent, and performance-oriented investment experience.</p>
+  </div>
+  {{about_mark}}
+</section>
+
+<section class="ethos" aria-labelledby="ethos-heading">
+  <div class="wrap">
+    <h2 id="ethos-heading">Our Investment Ethos</h2>
+    <div class="beacon">
+      <p class="beacon-intro"><strong>Beacon</strong> is Nuvont Capital&rsquo;s core investment framework, guiding disciplined and intelligent capital allocation.</p>
+      <ul class="lenses" aria-label="The six lenses of the Beacon framework">
+{{beacon_lenses}}
+      </ul>
+    </div>
+
+    <h2 class="principles-title" id="principles-heading">Our Principles</h2>
+    <div class="slider" data-slider role="region" aria-roledescription="carousel" aria-labelledby="principles-heading">
+      <button type="button" class="slider-btn slider-prev" aria-label="Previous step"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+      <ol class="slides">
+{{principle_slides}}
+      </ol>
+      <button type="button" class="slider-btn slider-next" aria-label="Next step"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+    </div>
+    <div class="dots" data-dots>{{principle_dots}}</div>
+
+    <div class="teaser">
+      <div class="teaser-copy">
+        <h2>Our Offerings</h2>
+        <p><strong>Nuvont Capital&rsquo;s AIF Category III</strong><br><br>strategy invests exclusively in Indian SME-listed and <br class="lm">select small and micro-cap <br class="lb">companies. These segments <br class="lm">offer meaningful opportunities due to limited coverage <br class="lm">and <br class="lb">the potential for businesses to transition into mid- and <br class="lm">large-cap leaders.</p>
+        <p>The fund follows a sector-agnostic approach guided by a <br class="lm">structured investment <br class="lb">framework, emphasizing business <br class="lm">quality, execution capability, and valuation discipline. <br class="lb"><br class="lm">Portfolio construction is high-conviction, actively monitored, <br class="lm">and supported by defined <br class="lb">risk controls to drive long-term <br class="lm">capital growth.</p>
+        {{home_status}}
+        <p class="teaser-action"><a class="button" href="{{prefix}}our-offerings/">Know more<span class="visually-hidden"> about our offerings</span></a></p>
+      </div>
+      <img class="teaser-img" src="{{prefix}}assets/img/meeting-room.jpg" alt="A meeting room with a wood-panelled wall and city views" width="707" height="532" loading="lazy">
+    </div>
+  </div>
+</section>

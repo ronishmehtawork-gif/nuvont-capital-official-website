@@ -1,0 +1,33 @@
+name: Build GoDaddy fallback zip
+
+# Run by hand (Actions tab > Build GoDaddy fallback zip > Run workflow) whenever the site has to
+# move back to GoDaddy hosting. It builds the same site for a domain-root GoDaddy server, runs the
+# same checks, and attaches the upload zip to the run for 30 days. It never publishes anything.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  zip:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with:
+          python-version: "3.13"
+      - name: Build the GoDaddy folder and upload zip
+        run: python build.py --godaddy --live
+      - name: Run the same wording, security, link and SEO checks on it
+        run: python tests/check_static.py --godaddy --live
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: nuvont-capital-godaddy-upload
+          path: nuvont-capital-godaddy-upload.zip
+          retention-days: 30
+          if-no-files-found: error

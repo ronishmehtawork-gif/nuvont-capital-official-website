@@ -1,0 +1,18 @@
+version: 2
+updates:
+  # Keeps the pinned GitHub Actions up to date (each update arrives as a pull request that must pass the checks).
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: "ci"
+  # Keeps the layout-test browser library up to date.
+  - package-ecosystem: pip
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 3
+    commit-message:
+      prefix: "deps"

@@ -1,0 +1,46 @@
+<section class="contact-page">
+  <div class="wrap contact-grid">
+    <div class="contact-main">
+      <h1 class="page-title">Contact Us</h1>
+      <p class="contact-lead">Get in touch with us for any enquiries and questions</p>
+      <form class="enquiry" data-enquiry action="mailto:{{email}}" method="post" enctype="text/plain" aria-describedby="form-note">
+        <div class="field-row">
+          <div class="field">
+            <label class="visually-hidden" for="f-name">Name</label>
+            <input id="f-name" name="Name" type="text" placeholder="Name" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label class="visually-hidden" for="f-number">Number</label>
+            <input id="f-number" name="Number" type="tel" placeholder="Number" autocomplete="tel">
+          </div>
+        </div>
+        <div class="field">
+          <label class="visually-hidden" for="f-type">Company or individual investor</label>
+          <input id="f-type" name="Company or individual investor" type="text" placeholder="Company/Individual investor" autocomplete="organization">
+        </div>
+        <div class="field">
+          <label class="visually-hidden" for="f-message">Write your message to us</label>
+          <textarea id="f-message" name="Message" rows="1" placeholder="Write your message here" required></textarea>
+        </div>
+        <button class="button" type="submit">Submit</button>
+      </form>
+    </div>
+    <div class="contact-side">
+      <div class="contact-info">
+        <div>
+          <h2 class="info-label">Email</h2>
+          <p><a href="mailto:{{email}}">{{email}}</a></p>
+        </div>
+        <div>
+          <h2 class="info-label">Visit us</h2>
+          <p><a class="underlined" href="{{maps_url}}" target="_blank" rel="noopener noreferrer">Google map address<span class="visually-hidden"> (opens in a new tab)</span></a></p>
+          <address class="visually-hidden">{{legal_name}}, {{office}}</address>
+        </div>
+      </div>
+      <img class="contact-img" src="{{prefix}}assets/img/handshake.jpg" alt="Two people shaking hands across a desk with papers and a laptop" width="890" height="564" loading="lazy">
+    </div>
+  </div>
+  <div class="wrap">
+    <p class="form-note" id="form-note">Submit opens a pre-filled email in your email app. Please do not send PAN, Aadhaar, bank details, passwords or other sensitive information. This website does not accept applications, subscriptions or payments.</p>
+  </div>
+</section>

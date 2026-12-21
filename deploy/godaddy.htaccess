@@ -1,0 +1,41 @@
+# Nuvont Capital: settings for GoDaddy web hosting (cPanel).
+# This file must sit next to index.html inside public_html.
+# It starts with a dot, so turn on "Show Hidden Files" in the cPanel File Manager to see it.
+
+Options -Indexes
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
+AddDefaultCharset UTF-8
+
+# STEP 2, only after https://nuvontcapital.com opens with a padlock:
+# delete the # at the start of the next four lines. They send every visitor
+# to the secure address without www.
+#RewriteEngine On
+#RewriteCond %{HTTPS} !=on [OR]
+#RewriteCond %{HTTP_HOST} ^www\. [NC]
+#RewriteRule ^ https://nuvontcapital.com%{REQUEST_URI} [L,R=301]
+
+<IfModule mod_headers.c>
+  Header always set Content-Security-Policy "{{csp}} frame-ancestors 'none'"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-Frame-Options "DENY"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
+</IfModule>
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript image/svg+xml text/xml
+</IfModule>
+
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/html "access plus 0 seconds"
+  ExpiresByType text/css "access plus 1 day"
+  ExpiresByType application/javascript "access plus 1 day"
+  ExpiresByType text/javascript "access plus 1 day"
+  ExpiresByType image/jpeg "access plus 1 month"
+  ExpiresByType image/png "access plus 1 month"
+  ExpiresByType image/svg+xml "access plus 1 month"
+  ExpiresByType font/woff2 "access plus 1 year"
+  ExpiresByType application/font-woff2 "access plus 1 year"
+</IfModule>

@@ -1,0 +1,8 @@
+# Every file is owned by the repository owner. Changes to the files below affect what the public
+# sees, what search engines index or how the site is published: review them with extra care.
+*                          @ronishmehtawork-gif
+/site.config.json          @ronishmehtawork-gif
+/build.py                  @ronishmehtawork-gif
+/tests/                    @ronishmehtawork-gif
+/.github/                  @ronishmehtawork-gif
+/deploy/                   @ronishmehtawork-gif
