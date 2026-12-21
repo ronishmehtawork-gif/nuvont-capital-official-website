@@ -60,12 +60,19 @@ if NUMBER_SET and not REG["registration_number"].strip().upper().startswith("IN/
     raise SystemExit("regulatory.registration_number must be the Category III AIF number exactly as on "
                      "the SEBI certificate (it starts IN/AIF3/). Nothing was built.")
 
-# The enquiry form on the Contact page opens the visitor's email app, so the
-# only form target allowed is a mailto: link.
+# The enquiry form on the Contact page either opens the visitor's email app (no sheet address set) or
+# sends the enquiry to the company's Google Apps Script address, which writes it into a Google Sheet.
+# Those are the only two things the page may ever do, and the policy below allows nothing else.
+FORM = CONFIG.get("contact_form", {})
+FORM_ENDPOINT = FORM.get("sheet_endpoint", "").strip()
+if FORM_ENDPOINT and not re.fullmatch(r"https://script\.google\.com/macros/s/[A-Za-z0-9_-]+/exec", FORM_ENDPOINT):
+    raise SystemExit("contact_form.sheet_endpoint must be the Google Apps Script web app address, like "
+                     "https://script.google.com/macros/s/XXXX/exec. Nothing was built.")
 CSP = (
-    "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; "
-    "font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; "
-    "form-action mailto:; upgrade-insecure-requests"
+    "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; "
+    + ("connect-src https://script.google.com https://script.googleusercontent.com; form-action 'none'; "
+       if FORM_ENDPOINT else "connect-src 'none'; form-action mailto:; ")
+    + "object-src 'none'; base-uri 'none'; upgrade-insecure-requests"
 )
 
 # key, label, path
@@ -379,8 +386,52 @@ def document(*, title, description, canonical, prefix, active, body, page_class,
 """
 
 
+def form_parts(prefix):
+    """Contact form pieces for the two modes: sheet (enquiry saved to Google Sheet) or email (mailto)."""
+    email = CO["email"]
+    if not FORM_ENDPOINT:
+        return {
+            "form_attrs": f'action="mailto:{email}" method="post" enctype="text/plain"',
+            "submit_attrs": "",
+            "honeypot": "",
+            "thanks_block": "",
+            "form_error": "",
+            "form_note": ("Submit opens a pre-filled email in your email app. Please do not send PAN, Aadhaar, bank "
+                          "details, passwords or other sensitive information. This website does not accept "
+                          "applications, subscriptions or payments."),
+            "privacy_form": ("The enquiry form on the Contact page sends nothing to the website and stores nothing: "
+                             "pressing Submit only opens a pre-filled email in your own email app, which you can "
+                             "review before sending. The website also remembers, only in your browser tab until you "
+                             "close it, that you have already seen the short loading counter."),
+        }
+    return {
+        "form_attrs": f'data-endpoint="{escape(FORM_ENDPOINT)}" method="post"',
+        "submit_attrs": "disabled",
+        "honeypot": ('<div class="visually-hidden" aria-hidden="true"><label for="f-extra">Leave this field empty</label>'
+                     '<input id="f-extra" name="hp_extra" type="text" tabindex="-1" autocomplete="off"></div>'),
+        "thanks_block": ('<div class="enquiry-thanks" data-thanks hidden tabindex="-1" role="status">'
+                         '<h2 class="thanks-title">Thank you for submitting your enquiry.</h2>'
+                         '<p class="thanks-text">Our team will connect with you shortly.</p></div>'),
+        "form_error": (f'<p class="form-error" data-error hidden role="alert">Sorry, your enquiry could not be sent. '
+                       f'Please try again in a moment, or write to us at <a href="mailto:{email}">{email}</a>.</p>'
+                       f'<noscript><p class="form-error">Sending an enquiry needs JavaScript. '
+                       f'Please write to us at <a href="mailto:{email}">{email}</a> instead.</p></noscript>'),
+        "form_note": (f'By pressing Submit you agree that we may contact you about your enquiry. Your details are recorded '
+                      f'for our team so we can reply; see our <a class="underlined" href="{prefix}privacy/">Privacy Policy</a>. '
+                      "Please do not send PAN, Aadhaar, bank details, passwords or other sensitive information. "
+                      "This website does not accept applications, subscriptions or payments."),
+        "privacy_form": ("When you send an enquiry through the form on the Contact page, the name, number, investor "
+                         "type and message you type are sent from your browser to Google Apps Script and recorded in a "
+                         "Google Sheet that the Company controls, on servers operated by Google that may be outside India. "
+                         "We use them only to reply to you and to keep a record of your enquiry. The form sets no "
+                         "cookies. The website also remembers, only in your browser tab until you close it, that you "
+                         "have already seen the short loading counter."),
+    }
+
+
 def fill(template, prefix):
     values = {
+        **form_parts(prefix),
         "prefix": prefix,
         "email": CO["email"],
         "legal_name": escape(CO["legal_name"]),

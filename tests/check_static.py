@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parent.parent
 CONFIG = json.loads((ROOT / "site.config.json").read_text(encoding="utf-8"))
 CO = CONFIG["company"]
 sys.path.insert(0, str(ROOT))
-from build import CSP, DIST, GODADDY, PAGES, PUB, REGISTERED  # noqa: E402
+from build import CSP, DIST, FORM_ENDPOINT, GODADDY, PAGES, PUB, REGISTERED  # noqa: E402
 
 errors = []
 checked = {"pages": 0, "links": 0, "files": 0}
@@ -205,9 +205,13 @@ def check_page(path):
             fail(name, f"unexpected <{tag}> element")
         if tag in ("form", "input", "textarea") and path.parent.name != "contact":
             fail(name, f"unexpected <{tag}> element")
-        if tag == "form" and not (attrs.get("action", "").startswith("mailto:" + CO["email"])
-                                  and attrs.get("method") == "post"):
-            fail(name, "the enquiry form must only open an email to the official address")
+        if tag == "form":
+            if FORM_ENDPOINT:
+                if not (attrs.get("data-endpoint") == FORM_ENDPOINT and "action" not in attrs
+                        and attrs.get("method") == "post"):
+                    fail(name, "the enquiry form must send only to the configured Google Apps Script address")
+            elif not (attrs.get("action", "").startswith("mailto:" + CO["email"]) and attrs.get("method") == "post"):
+                fail(name, "the enquiry form must only open an email to the official address")
         if tag == "input" and attrs.get("type") not in ("text", "tel", "email"):
             fail(name, "unexpected input type")
         if tag == "img" and "alt" not in attrs:
@@ -311,13 +315,19 @@ def check_page(path):
 
 def check_scripts_and_styles():
     banned = ["innerHTML", "outerHTML", "insertAdjacentHTML", "document.write", "eval(",
-              "new Function", "fetch(", "XMLHttpRequest", "sendBeacon", "localStorage",
-              "document.cookie"]
+              "new Function", "XMLHttpRequest", "sendBeacon", "localStorage",
+              "document.cookie", "WebSocket", "EventSource", "importScripts"]
     for path in DIST.rglob("*.js"):
         text = path.read_text(encoding="utf-8")
         for word in banned:
             if word in text:
                 fail(path.name, f"uses {word}")
+        # The one allowed network call is the enquiry form: one fetch, in site.js only, to the address the
+        # form itself carries, with no way to read the answer (no-cors) and no cookies or sign-in sent.
+        calls = text.count("fetch(")
+        if calls and not (path.name == "site.js" and calls == 1 and 'getAttribute("data-endpoint")' in text
+                          and 'mode: "no-cors"' in text and "credentials" not in text):
+            fail(path.name, "network calls other than the enquiry form are not allowed")
     for path in DIST.rglob("*.css"):
         text = path.read_text(encoding="utf-8")
         if "@import" in text:
@@ -364,6 +374,7 @@ def check_required_content():
         fail("robots.txt", "missing sitemap line")
     check_production()
     check_repository_guardrails()
+    check_privacy_matches_form()
 
 
 def check_repository_guardrails():
@@ -389,7 +400,8 @@ def check_repository_guardrails():
             fail(name, "no write permission other than Pages deployment is allowed")
     for needed in (".github/dependabot.yml", ".github/CODEOWNERS", ".github/pull_request_template.md",
                    ".github/rulesets/main-protection.json", "SECURITY.md", "docs/HOSTING.md",
-                   "docs/GITHUB-SETTINGS.md", "deploy/godaddy.htaccess", "deploy/GODADDY-HOSTING.md"):
+                   "docs/GITHUB-SETTINGS.md", "docs/CONTACT-FORM-SETUP.md", "docs/google-sheet-enquiries.gs",
+                   "deploy/godaddy.htaccess", "deploy/GODADDY-HOSTING.md"):
         if not (ROOT / needed).is_file():
             fail(needed, "required safety or fallback file is missing")
     rules = ROOT / ".github" / "rulesets" / "main-protection.json"
@@ -412,6 +424,22 @@ def check_repository_guardrails():
                 fail(path.relative_to(ROOT).as_posix(), "looks like it contains a secret key or token")
         except UnicodeDecodeError:
             pass
+
+
+def check_privacy_matches_form():
+    """What the Privacy Policy says about the enquiry form must be true of the form that is built."""
+    text = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", (DIST / "privacy" / "index.html").read_text(encoding="utf-8")))
+    says_sends_nothing = "sends nothing to the website and stores nothing" in text
+    says_google = "recorded in a Google Sheet that the Company controls" in text
+    if FORM_ENDPOINT and (says_sends_nothing or not says_google):
+        fail("privacy/index.html", "the form sends enquiries to a Google Sheet, so the Privacy Policy must say so")
+    if not FORM_ENDPOINT and (says_google or not says_sends_nothing):
+        fail("privacy/index.html", "the form sends nothing, so the Privacy Policy must not say it is recorded")
+    note = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", (DIST / "contact" / "index.html").read_text(encoding="utf-8")))
+    if FORM_ENDPOINT and "Submit opens a pre-filled email" in note:
+        fail("contact/index.html", "the note under the form still talks about opening an email")
+    if FORM_ENDPOINT and "Thank you for submitting your enquiry" not in note:
+        fail("contact/index.html", "the thank-you message is missing")
 
 
 def check_production():

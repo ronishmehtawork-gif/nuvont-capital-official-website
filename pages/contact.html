@@ -3,7 +3,7 @@
     <div class="contact-main">
       <h1 class="page-title">Contact Us</h1>
       <p class="contact-lead">Get in touch with us for any enquiries and questions</p>
-      <form class="enquiry" data-enquiry action="mailto:{{email}}" method="post" enctype="text/plain" aria-describedby="form-note">
+      <form class="enquiry" data-enquiry {{form_attrs}} aria-describedby="form-note">
         <div class="field-row">
           <div class="field">
             <label class="visually-hidden" for="f-name">Name</label>
@@ -22,8 +22,11 @@
           <label class="visually-hidden" for="f-message">Write your message to us</label>
           <textarea id="f-message" name="Message" rows="1" placeholder="Write your message here" required></textarea>
         </div>
-        <button class="button" type="submit">Submit</button>
+        {{honeypot}}
+        <button class="button" type="submit" {{submit_attrs}}>Submit</button>
+        {{form_error}}
       </form>
+      {{thanks_block}}
     </div>
     <div class="contact-side">
       <div class="contact-info">
@@ -41,6 +44,6 @@
     </div>
   </div>
   <div class="wrap">
-    <p class="form-note" id="form-note">Submit opens a pre-filled email in your email app. Please do not send PAN, Aadhaar, bank details, passwords or other sensitive information. This website does not accept applications, subscriptions or payments.</p>
+    <p class="form-note" id="form-note">{{form_note}}</p>
   </div>
 </section>

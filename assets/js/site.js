@@ -127,10 +127,53 @@
     show(0, false);
   }
 
-  /* ---------- Enquiry form: opens a pre-filled email, nothing is sent from this site ---------- */
+  /* ---------- Enquiry form ----------
+     With a sheet address (data-endpoint on the form) the enquiry is sent to the company's own Google Sheet
+     and a thank-you message replaces the form. Without one, the form only opens a pre-filled email. */
+  function setupSheetEnquiry(form, endpoint) {
+    var button = form.querySelector("button[type=submit]");
+    var errorBox = form.querySelector("[data-error]");
+    var thanks = document.querySelector("[data-thanks]");
+    var note = document.getElementById("form-note");
+    var sending = false;
+    button.disabled = false;
+
+    function showThanks() {
+      form.reset();
+      form.hidden = true;
+      if (note) { note.hidden = true; }
+      thanks.hidden = false;
+      thanks.focus();
+      thanks.scrollIntoView({ block: "center" });
+    }
+
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+      if (sending) { return; }
+      errorBox.hidden = true;
+      var data = new URLSearchParams();
+      Array.prototype.forEach.call(form.elements, function (field) {
+        if (field.name) { data.append(field.name, field.value.trim()); }
+      });
+      /* The hidden extra field is for robots. A person never sees it, so if it has text we send nothing. */
+      if (data.get("hp_extra")) { showThanks(); return; }
+      sending = true;
+      button.disabled = true;
+      button.textContent = "Sending";
+      fetch(endpoint, { method: "POST", mode: "no-cors", body: data }).then(showThanks, function () {
+        sending = false;
+        button.disabled = false;
+        button.textContent = "Submit";
+        errorBox.hidden = false;
+      });
+    });
+  }
+
   function setupEnquiry() {
     var form = document.querySelector("[data-enquiry]");
     if (!form) { return; }
+    var endpoint = form.getAttribute("data-endpoint");
+    if (endpoint) { setupSheetEnquiry(form, endpoint); return; }
     form.addEventListener("submit", function (event) {
       event.preventDefault();
       var address = (form.getAttribute("action") || "").replace(/^mailto:/i, "");

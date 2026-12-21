@@ -6,8 +6,10 @@ https://nuvontcapital.com from GitHub Pages. A GoDaddy hosting build is kept rea
 No server, database, cookies set by the company, analytics or third-party
 fonts. The design follows the Figma board "Nuvont Capital Management - Review"
 (desktop 1512 and phone 393 frames). Fonts: Source Serif 4 (headings) and Jost
-(text), both self-hosted. The enquiry form only opens an email in the visitor's
-own mail app; nothing is sent to or stored by the site.
+(text), both self-hosted. The Contact page enquiry form either opens a pre-filled
+email (no sheet address set) or, once `contact_form.sheet_endpoint` is set, saves each
+enquiry as a row in the company's Google Sheet and shows a thank-you message. The site
+itself stores nothing. Setup: `docs/CONTACT-FORM-SETUP.md`.
 
 ## Where things are
 
@@ -32,6 +34,7 @@ own mail app; nothing is sent to or stored by the site.
     python3 tests/check_static.py
     pip install -r requirements-test.txt && playwright install chromium
     python3 tests/check_visual.py
+    python3 tests/check_contact_sheet.py
 
 For GoDaddy hosting, add `--godaddy` to the build, and set `NUVONT_TARGET=godaddy`
 before the two checks so they test that folder. See `deploy/GODADDY-HOSTING.md`.

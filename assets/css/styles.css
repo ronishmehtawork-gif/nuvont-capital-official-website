@@ -337,6 +337,14 @@ html:not(.js) .slide { margin-bottom: 24px; }
 .field input::placeholder, .field textarea::placeholder { color: #7D7D7D; opacity: 1; }
 .field input:focus, .field textarea:focus { outline: none; border-bottom-color: var(--green); box-shadow: 0 1.5px 0 var(--green); }
 .enquiry .button { margin-top: -14px; }
+.enquiry .button:disabled { opacity: 0.6; cursor: default; }
+.enquiry[hidden], .enquiry-thanks[hidden], .form-note[hidden], .form-error[hidden] { display: none; }
+.enquiry-thanks { margin-top: 179px; max-width: 560px; }
+.enquiry-thanks:focus { outline: none; }
+.thanks-title { font-size: 34px; line-height: 42px; font-weight: 600; }
+.thanks-text { margin-top: 14px; font-size: 20px; line-height: 30px; color: var(--green); }
+.form-error { margin-top: 20px; max-width: 560px; font-size: 14px; line-height: 20px; color: #8A1C1C; }
+.form-error a { text-decoration: underline; text-underline-offset: 3px; }
 .form-note { margin-top: 28px; max-width: 760px; font-size: 13px; line-height: 20px; color: #555; }
 .contact-info { display: flex; padding-top: 7px; }
 .contact-info > div { flex: 0 1 335px; min-width: 0; }
@@ -548,6 +556,10 @@ html:not(.js) .slide { margin-bottom: 24px; }
   .field input::placeholder, .field textarea::placeholder { font-size: 11px; }
   .field label { font-size: 12px; }
   .enquiry .button { display: flex; align-items: center; justify-content: center; margin: -12px 0 0 -1px; }
+  .enquiry-thanks { order: 4; margin: 41px -2px 0 2px; max-width: none; text-align: center; }
+  .thanks-title { font-size: 26px; line-height: 32px; }
+  .thanks-text { margin-top: 10px; font-size: 16px; line-height: 24px; }
+  .form-error { margin-top: 16px; font-size: 13px; line-height: 19px; }
   .contact-img { order: 5; width: calc(100% + 2px); margin: 30px 0 0 1px; aspect-ratio: 355 / 253; }
   .form-note { margin-top: 24px; font-size: 12px; line-height: 18px; }
   .notfound { padding: 56px 0 64px; }
