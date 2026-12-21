@@ -36,7 +36,7 @@
   },
   "contact_form": {
     "_note": "Where Contact-page enquiries go. Leave sheet_endpoint empty and the form opens a pre-filled email as before. Paste the Google Apps Script web app address (https://script.google.com/macros/s/.../exec) and enquiries are written to your Google Sheet instead, followed by a thank-you message. See docs/CONTACT-FORM-SETUP.md.",
-    "sheet_endpoint": ""
+    "sheet_endpoint": "https://script.google.com/macros/s/AKfycbyKPfhLW7JuaAZWiXNJ97II-S_0MI-LewrA0ikycM6SLHGZNBcY5X7S_V_Lcd_6WrmuEA/exec"
   },
   "team": [
     {

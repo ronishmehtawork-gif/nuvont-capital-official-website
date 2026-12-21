@@ -21,7 +21,7 @@ from playwright.sync_api import sync_playwright
 ROOT = Path(__file__).resolve().parent.parent
 CONFIG = json.loads((ROOT / "site.config.json").read_text())
 sys.path.insert(0, str(ROOT))
-from build import DIST, PUB  # noqa: E402
+from build import DIST, FORM_ENDPOINT, PUB  # noqa: E402
 BASE = PUB["base_path"]
 SHOTS = Path(os.environ.get("SHOTS_DIR", ROOT / ".tmp" / "shots"))
 
@@ -282,9 +282,14 @@ def main():
         watch(page, origin, "contact form")
         load(page, site + "contact/")
         form = page.locator("form[data-enquiry]")
-        expect(form.get_attribute("action") == "mailto:" + CONFIG["company"]["email"],
-               "form: action should be the official address only")
-        expect(page.locator("form input, form textarea").count() == 4, "form: four fields expected")
+        if FORM_ENDPOINT:
+            expect(form.get_attribute("data-endpoint") == FORM_ENDPOINT and form.get_attribute("action") is None,
+                   "form: should carry the configured sheet address and no action")
+            expect(page.locator("form input, form textarea").count() == 5, "form: four fields and one hidden extra expected")
+        else:
+            expect(form.get_attribute("action") == "mailto:" + CONFIG["company"]["email"],
+                   "form: action should be the official address only")
+            expect(page.locator("form input, form textarea").count() == 4, "form: four fields expected")
         for field in page.locator("form input, form textarea").all():
             expect(field.get_attribute("name") and field.get_attribute("id"), "form: every field needs a name and an id")
             expect(page.locator(f"label[for='{field.get_attribute('id')}']").count() == 1,
