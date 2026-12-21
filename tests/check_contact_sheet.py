@@ -61,7 +61,7 @@ const post = p => api.doPost({parameter: p}).text;
 const out = {};
 out.ok = post({Name: 'Asha', Number: '+91 98200 00000', 'Company or individual investor': 'Individual', Message: 'Hello'});
 out.row = rows[0];
-out.formula = post({Name: '=HYPERLINK("http://x")', Message: '+SUM(1)'}) + '|' + rows[1][1] + '|' + rows[1][4];
+out.formula = post({Name: '=HYPERLINK("http://x")', Message: '+SUM(1)', Number: '-1', 'Company or individual investor': '@x'}) + '|' + rows[1].slice(1).join('|');
 out.textFormat = formats.includes('@');
 const before = rows.length;
 out.honeypot = post({Name: 'Bot', Message: 'spam', hp_extra: 'x'}); out.honeypotSaved = rows.length - before;
@@ -92,11 +92,11 @@ def check_script():
         errors.append("script test could not run: " + run.stderr.strip()[:300])
         return
     r = json.loads(run.stdout)
-    expect(r["ok"] == "ok" and r["row"] == ["21 Dec 2026 13:40:00", "Asha", "+91 98200 00000", "Individual", "Hello"],
+    expect(r["ok"] == "ok" and r["row"] == ["21 Dec 2026 13:40:00", "Asha", "'+91 98200 00000", "Individual", "Hello"],
            f"script: a normal enquiry should be saved as one row, got {r['row']}")
     expect(r["textFormat"], "script: cells must be set to plain text before values are written")
-    expect(r["formula"] == '=HYPERLINK("http://x")'.join(["ok|", "|+SUM(1)"]),
-           f"script: formula-looking text must be kept as plain text, got {r['formula']}")
+    expect(r["formula"] == "ok|'=HYPERLINK(\"http://x\")|'-1|'@x|'+SUM(1)",
+           f"script: text starting with = + - @ must be saved with a leading apostrophe, got {r['formula']}")
     expect(r["honeypot"] == "ok" and r["honeypotSaved"] == 0, "script: a filled honeypot must save nothing")
     expect(r["noName"] == "invalid" and r["noMessage"] == "invalid" and r["invalidSaved"] == 0,
            "script: name and message are required")

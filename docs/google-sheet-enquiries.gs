@@ -8,7 +8,8 @@
  * What it does
  *  - doPost: takes one enquiry from the website form and adds one row to the "Enquiries" tab.
  *  - It never reads anything back to the website and never sends an email.
- *  - Every cell is stored as plain text, so a message that starts with = + - or @ can never run as a formula.
+ *  - A cell that starts with = + - or @ is saved with a leading apostrophe, so it can never run as a formula
+ *    (a formula in a public form could read other rows of this Sheet).
  *  - A hidden "hp_extra" field is for robots: if it has text, nothing is saved.
  *  - Name and message are required. Every field has a length limit.
  *  - At most 30 enquiries a minute are accepted, so one robot cannot fill the Sheet.
@@ -39,15 +40,15 @@ function doPost(e) {
 
     var row = [
       Utilities.formatDate(new Date(), "Asia/Kolkata", "dd MMM yyyy HH:mm:ss"),
-      name,
-      clean_(p["Number"], MAX_LENGTH["Number"]),
-      clean_(p["Company or individual investor"], MAX_LENGTH["Company or individual investor"]),
-      message
+      noFormula_(name),
+      noFormula_(clean_(p["Number"], MAX_LENGTH["Number"])),
+      noFormula_(clean_(p["Company or individual investor"], MAX_LENGTH["Company or individual investor"])),
+      noFormula_(message)
     ];
 
     var sheet = tab_();
     var range = sheet.getRange(sheet.getLastRow() + 1, 1, 1, row.length);
-    range.setNumberFormat("@");        // plain text first, so nothing is turned into a formula or a date
+    range.setNumberFormat("@");        // plain text, so nothing is turned into a number or a date
     range.setValues([row]);
     return reply_("ok");
   } catch (err) {
@@ -65,6 +66,12 @@ function clean_(value, max) {
     .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, "")   // control characters
     .trim();
   return text.length > max ? text.substring(0, max) : text;
+}
+
+// Google Sheets runs any text that starts with = as a formula, even in a plain-text cell. A leading
+// apostrophe makes it ordinary text. The same is done for + - @ because Excel and Sheets treat those as formula starters too.
+function noFormula_(text) {
+  return /^[=+\-@]/.test(text) ? "'" + text : text;
 }
 
 function tab_() {

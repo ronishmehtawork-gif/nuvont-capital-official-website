@@ -30,8 +30,9 @@ pre-filled email). Nothing on the live site breaks while you do this.
 5. **Test it.** Open https://nuvontcapital.com/contact/, fill the form with
    `Test enquiry, please ignore`, press Submit and check you see the thank-you message.
    Then open the Sheet: a tab called `Enquiries` appears with your test as a new row.
-   Test once more with a message that starts with `=1+1`. It must appear as the text
-   `=1+1`, not as the number 2. Delete the test rows when you are done.
+   Test once more with a message that starts with `=1+1`. It must show as the words
+   `=1+1 ...` (a small apostrophe in front is fine), never as the number 2 or `#ERROR!`.
+   Delete the test rows when you are done.
 
 ## What "Anyone" means
 
@@ -42,7 +43,8 @@ browser only shows the words "Nuvont Capital enquiry form is running."
 ## What the script and the website do to protect the Sheet
 
 - Name and message are required. Every box has a length limit.
-- Everything is stored as plain text, so a message starting with `=`, `+`, `-` or `@` cannot run as a formula.
+- Anything starting with `=`, `+`, `-` or `@` is saved with a leading apostrophe, so it cannot run as a
+  formula (Google Sheets would otherwise run it, and a formula could read other rows of the Sheet).
 - A hidden box that only robots fill in: if it has text, nothing is saved.
 - At most 30 enquiries a minute are accepted. This stops one robot filling the Sheet, but it also
   means a determined flood could make real visitors wait a minute. If you ever see junk rows, tell Claude.
