@@ -89,7 +89,7 @@ PAGES = [
      "Nuvont Capital Management Private Limited is a Mumbai-based investment firm built on disciplined, research-led work.",
      "home"),
     ("our-offerings", "our-offerings/", "Our Offerings | Nuvont Capital",
-     "Nuvont Capital's Category III Alternative Investment Fund: approach, structure and risk management." + ("" if REGISTERED else " Registration with SEBI is in progress."),
+     "Nuvont Capital’s Category III Alternative Investment Fund: approach, structure and risk management." + ("" if REGISTERED else " Registration with SEBI is in progress."),
      "offerings"),
     ("team", "team/", "Our Team | Nuvont Capital",
      "The people at Nuvont Capital.",
@@ -135,7 +135,7 @@ def first_asset(folder, stem, extensions):
 
 
 def logo(prefix, kind="dark"):
-    """The wordmark and arrow as supplied: black (header), #82AAA6 (footer) or cream (flash screen)."""
+    """The wordmark and arrow as supplied: brand green #063631 (header), #82AAA6 (footer) or cream (flash screen)."""
     size = {"black": "logo-black-1200.png", "dark": "logo-dark-1200.png", "light": "logo-light-1200.png",
             "footer": "logo-footer.png", "sage": "logo-sage.png"}[kind]
     width, height = (2000, 209) if kind in ("sage", "footer") else (1200, 125)
@@ -294,7 +294,7 @@ def header(prefix, active, home_href, page_key):
     return f"""<a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header{ruled}">
   <div class="wrap header-row">
-    <a class="logo" href="{home_href}" aria-label="{escape(CO['brand'])} home">{logo(prefix, 'black')}{reg_mark('logo-reg')}</a>
+    <a class="logo" href="{home_href}" aria-label="{escape(CO['brand'])} home">{logo(prefix, 'dark')}{reg_mark('logo-reg')}</a>
     <button type="button" class="menu-button" aria-expanded="false" aria-controls="site-nav">Menu</button>
     <nav id="site-nav" class="site-nav" aria-label="Main">
       <button type="button" class="menu-close">Close</button>
@@ -312,7 +312,7 @@ def header(prefix, active, home_href, page_key):
 
 
 def footer(prefix, home_href):
-    office = ", ".join(escape(x) for x in CO["office_lines"])
+    office = ", ".join(escape(x.rstrip(", ")) for x in CO["office_lines"])
     return f"""<footer class="site-footer">
   <div class="wrap">
     <a class="footer-logo" href="{home_href}" aria-label="{escape(CO['brand'])} home">{logo(prefix, 'footer')}{reg_mark('footer-reg')}</a>
@@ -321,7 +321,7 @@ def footer(prefix, home_href):
       <p>{escape(REG['disclaimer'])}</p>
       <p>{escape(CO['legal_name'])} &middot; CIN {CO['cin']} &middot; Registered office: {office} &middot; <a href="mailto:{CO['email']}">{CO['email']}</a> &middot; <a href="tel:{CO['phone_link']}">{CO['phone_display']}</a> &middot; Queries and grievances: {escape(CO['grievance_name'])}, {escape(CO['grievance_title'])}</p>
       {regulatory_block()}
-      <p class="footer-copy">&copy; {PUB['copyright_year']} {escape(CO['brand'])} all rights reserved <span aria-hidden="true">|</span> <a href="{prefix}disclaimer/">Disclaimer</a> <span aria-hidden="true">|</span> <a href="{prefix}terms/">Terms and conditions</a> <span aria-hidden="true">|</span> <a href="{prefix}privacy/">Privacy policy</a></p>
+      <p class="footer-copy">&copy; {PUB['copyright_year']} {escape(CO['brand'])}. All rights reserved. <span aria-hidden="true">|</span> <a href="{prefix}disclaimer/">Disclaimer</a> <span aria-hidden="true">|</span> <a href="{prefix}terms/">Terms and Conditions</a> <span aria-hidden="true">|</span> <a href="{prefix}privacy/">Privacy Policy</a></p>
     </div>
   </div>
 </footer>"""

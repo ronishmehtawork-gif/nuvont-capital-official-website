@@ -32,7 +32,7 @@
     "registration_number": "",
     "disclosure_lines": [],
     "disclaimer_heading": "Regulatory / Regulations content Disclaimer",
-    "disclaimer": "This presentation is for informational purposes only and does not constitute an offer, solicitation, or recommendation to buy or sell any securities or financial instruments. AIF category 3 Services are offered only to eligible investors as per SEBI regulations. Past performance is not indicative of future results. The value of investments may fluctuate and can go up or down, and investors may not get back the amount originally invested. Investors are requested to carefully read the Disclosure Document, Terms & Conditions, and seek independent professional advice before making any investment decision. Nuvont Capital and its affiliates accept no liability for any direct or consequential losses arising from the use of this presentation."
+    "disclaimer": "This presentation is for informational purposes only and does not constitute an offer, solicitation, or recommendation to buy or sell any securities or financial instruments. AIF Category III services are offered only to eligible investors as per SEBI regulations. Past performance is not indicative of future results. The value of investments may fluctuate and can go up or down, and investors may not get back the amount originally invested. Investors are requested to carefully read the Disclosure Document, Terms & Conditions, and seek independent professional advice before making any investment decision. Nuvont Capital and its affiliates accept no liability for any direct or consequential losses arising from the use of this presentation."
   },
   "contact_form": {
     "_note": "Where Contact-page enquiries go. Leave sheet_endpoint empty and the form opens a pre-filled email as before. Paste the Google Apps Script web app address (https://script.google.com/macros/s/.../exec) and enquiries are written to your Google Sheet instead, followed by a thank-you message. See docs/CONTACT-FORM-SETUP.md.",
@@ -49,19 +49,19 @@
       "slug": "rahil-mehta",
       "name": "Rahil Mehta",
       "role": "Founder & CIO",
-      "bio": "Rahil Mehta holds a Master's degree and has pursued five equity-specific fundamental courses. With over five years of active investment management, he brings a sharp analytical edge, sectoral insights and a strong focus on capital preservation with growth."
+      "bio": "Rahil Mehta holds a Master’s degree and has pursued five equity-specific fundamental courses. With over five years of active investment management, he brings a sharp analytical edge, sectoral insights and a strong focus on capital preservation with growth."
     },
     {
       "slug": "mihir-singhvi",
       "name": "Mihir Singhvi",
       "role": "COO",
-      "bio": "Mihir Singhvi holds an MBA in Finance from Atlasskilltech University and brings experience across global financial institutions and investment roles."
+      "bio": "Mihir Singhvi holds an MBA in Finance from Atlas SkillTech University and brings experience across global financial institutions and investment roles."
     },
     {
       "slug": "jenil-jain",
       "name": "Jenil Jain",
       "role": "Analyst",
-      "bio": "Jenil Jain holds a BBA in Finance from NMIMS and brings over seven years of experience in equity markets. His experience also encompasses SEBI regulatory frameworks, AIF documentation & legal compliance. As a Research Analyst, he specialises in SME investments, fundamental research and disciplined, data-driven analysis."
+      "bio": "Jenil Jain holds a BBA in Finance from NMIMS and brings over seven years of experience in equity markets. His experience also encompasses SEBI regulatory frameworks, AIF documentation and legal compliance. As a Research Analyst, he specialises in SME investments, fundamental research and disciplined, data-driven analysis."
     },
     {
       "slug": "yash-jain",
@@ -79,7 +79,7 @@
       "slug": "manthan-surana",
       "name": "Manthan Surana",
       "role": "Associate",
-      "bio": "Manthan Surana is a second-year undergraduate pursuing a Bachelor's degree in Financial Markets (BFM), and has been working on fundamental research for the past year. He has a strong interest in equity markets and company-level analysis, with a focus on understanding business models, financial performance, industry dynamics and management quality to evaluate businesses and identify long-term investment opportunities."
+      "bio": "Manthan Surana is a second-year undergraduate pursuing a Bachelor’s degree in Financial Markets (BFM), and has been working on fundamental research for the past year. He has a strong interest in equity markets and company-level analysis, with a focus on understanding business models, financial performance, industry dynamics and management quality to evaluate businesses and identify long-term investment opportunities."
     },
     {
       "slug": "ronish-mehta",
@@ -97,7 +97,7 @@
       "slug": "trisha-jain",
       "name": "Trisha Jain",
       "role": "Associate",
-      "bio": "Trisha Jain is an aspiring finance professional with CA Intermediate qualification, CFA Level 1, and a Bachelor of Commerce background. She has approximately one year of CA articleship experience gaining exposure to financial, taxation, regulatory, M&A, valuation, international taxation and AIF setup and structuring."
+      "bio": "Trisha Jain is an aspiring finance professional with a CA Intermediate qualification, CFA Level I, and a Bachelor of Commerce background. She has approximately one year of CA articleship experience gaining exposure to financial, taxation, regulatory, M&A, valuation, international taxation and AIF setup and structuring."
     }
   ],
   "principles": [
@@ -167,23 +167,23 @@
   },
   "fund_facts": [
     {
-      "title": "Minimum",
-      "value": "Capital - 1Cr",
+      "title": "Minimum Capital",
+      "value": "INR 1 crore",
       "icon": "coins"
     },
     {
-      "title": "Horizon -",
+      "title": "Horizon",
       "value": "2 to 5 years",
       "icon": "hourglass"
     },
     {
-      "title": "Stock Universe -",
+      "title": "Stock Universe",
       "value": "500",
       "icon": "chart"
     },
     {
-      "title": "Investment",
-      "value": "Horizon-Long Only",
+      "title": "Investment Horizon",
+      "value": "Long Only",
       "icon": "swap"
     },
     {
@@ -192,7 +192,7 @@
       "icon": "gear"
     },
     {
-      "title": "Marketcap Horizon -",
+      "title": "Market Cap Horizon",
       "value": "Small-Mid Cap",
       "icon": "hand"
     }
