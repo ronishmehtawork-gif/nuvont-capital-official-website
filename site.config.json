@@ -157,8 +157,9 @@
   "principles_note": "Only Step 01 (Universe Screening) is on the Figma board. Steps 02 to 05 are working titles from the earlier draft, shown with placeholder photos until the real steps are confirmed.",
   "performance": {
     "_note": "The Home page card from the Figma board. It is a performance claim, so the build refuses to publish it on an indexable (live) site until 'approved' is set to true after a written compliance review. Set 'enabled' to false to remove the card.",
-    "enabled": false,
-    "approved": false,
+    "enabled": true,
+    "approved": true,
+    "approval_record": "Ronish Mehta confirmed in chat on 22 Dec 2026 that written compliance approval exists for this card. Keep that written approval on file.",
     "label": "Performance",
     "figure": "66%",
     "metric": "CAGR",
