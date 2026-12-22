@@ -89,7 +89,7 @@ PAGES = [
      "Nuvont Capital Management Private Limited is a Mumbai-based investment firm built on disciplined, research-led work.",
      "home"),
     ("our-offerings", "our-offerings/", "Our Offerings | Nuvont Capital",
-     "Nuvont Capital’s Category III Alternative Investment Fund: approach, structure and risk management." + ("" if REGISTERED else " Registration with SEBI is in progress."),
+     "Nuvont Capital’s Category III Alternative Investment Fund: approach, structure, and risk management." + ("" if REGISTERED else " Registration with SEBI is in progress."),
      "offerings"),
     ("team", "team/", "Our Team | Nuvont Capital",
      "The people at Nuvont Capital.",
@@ -397,8 +397,8 @@ def form_parts(prefix):
             "thanks_block": "",
             "form_error": "",
             "form_note": ("Submit opens a pre-filled email in your email app. Please do not send PAN, Aadhaar, bank "
-                          "details, passwords or other sensitive information. This website does not accept "
-                          "applications, subscriptions or payments."),
+                          "details, passwords, or other sensitive information. This website does not accept "
+                          "applications, subscriptions, or payments."),
             "privacy_form": ("The enquiry form on the Contact page sends nothing to the website and stores nothing: "
                              "pressing Submit only opens a pre-filled email in your own email app, which you can "
                              "review before sending. The website also remembers, only in your browser tab until you "
@@ -418,10 +418,10 @@ def form_parts(prefix):
                        f'Please write to us at <a href="mailto:{email}">{email}</a> instead.</p></noscript>'),
         "form_note": (f'By pressing Submit you agree that we may contact you about your enquiry. Your details are recorded '
                       f'for our team so we can reply; see our <a class="underlined" href="{prefix}privacy/">Privacy Policy</a>. '
-                      "Please do not send PAN, Aadhaar, bank details, passwords or other sensitive information. "
-                      "This website does not accept applications, subscriptions or payments."),
+                      "Please do not send PAN, Aadhaar, bank details, passwords, or other sensitive information. "
+                      "This website does not accept applications, subscriptions, or payments."),
         "privacy_form": ("When you send an enquiry through the form on the Contact page, the name, number, investor "
-                         "type and message you type are sent from your browser to Google Apps Script and recorded in a "
+                         "type, and message you type are sent from your browser to Google Apps Script and recorded in a "
                          "Google Sheet that the Company controls, on servers operated by Google that may be outside India. "
                          "We use them only to reply to you and to keep a record of your enquiry. The form sets no "
                          "cookies. The website also remembers, only in your browser tab until you close it, that you "

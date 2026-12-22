@@ -31,7 +31,7 @@
     "registration_label": "",
     "registration_number": "",
     "disclosure_lines": [],
-    "disclaimer_heading": "Regulatory / Regulations content Disclaimer",
+    "disclaimer_heading": "Regulatory Disclaimer",
     "disclaimer": "This presentation is for informational purposes only and does not constitute an offer, solicitation, or recommendation to buy or sell any securities or financial instruments. AIF Category III services are offered only to eligible investors as per SEBI regulations. Past performance is not indicative of future results. The value of investments may fluctuate and can go up or down, and investors may not get back the amount originally invested. Investors are requested to carefully read the Disclosure Document, Terms & Conditions, and seek independent professional advice before making any investment decision. Nuvont Capital and its affiliates accept no liability for any direct or consequential losses arising from the use of this presentation."
   },
   "contact_form": {
@@ -49,7 +49,7 @@
       "slug": "rahil-mehta",
       "name": "Rahil Mehta",
       "role": "Founder & CIO",
-      "bio": "Rahil Mehta holds a Master’s degree and has pursued five equity-specific fundamental courses. With over five years of active investment management, he brings a sharp analytical edge, sectoral insights and a strong focus on capital preservation with growth."
+      "bio": "Rahil Mehta holds a Master’s degree and has pursued five equity-specific fundamental courses. With over five years of active investment management, he brings a sharp analytical edge, sectoral insights, and a strong focus on capital preservation with growth."
     },
     {
       "slug": "mihir-singhvi",
@@ -61,43 +61,43 @@
       "slug": "jenil-jain",
       "name": "Jenil Jain",
       "role": "Analyst",
-      "bio": "Jenil Jain holds a BBA in Finance from NMIMS and brings over seven years of experience in equity markets. His experience also encompasses SEBI regulatory frameworks, AIF documentation and legal compliance. As a Research Analyst, he specialises in SME investments, fundamental research and disciplined, data-driven analysis."
+      "bio": "Jenil Jain holds a BBA in Finance from NMIMS, with over seven years of equity market experience. His expertise spans SME investments, fundamental research, SEBI regulatory frameworks, AIF documentation, and legal compliance, backed by a disciplined, data-driven approach."
     },
     {
       "slug": "yash-jain",
       "name": "Yash Jain",
       "role": "Analyst",
-      "bio": "Yash Jain is a Fundamental Research Analyst with over five years of active investing experience in equity markets. He holds a BBA in Finance from NMIMS, Mumbai, and specialises in company analysis, financial modelling and valuation, complemented by technical analysis. With disciplined evaluation frameworks and rigorous research, he assesses business quality and identifies opportunities for long-term value creation."
+      "bio": "Yash Jain is an Analyst with over five years of active investing experience in equity markets. He holds a BBA in Finance from NMIMS, Mumbai, and specialises in company analysis, financial modelling, and valuation, complemented by technical analysis. With disciplined evaluation frameworks and rigorous research, he assesses business quality and identifies opportunities for long-term value creation."
     },
     {
       "slug": "manya-jain",
       "name": "Manya Jain",
       "role": "Analyst",
-      "bio": "Manya Jain is a BFM graduate specialising in Finance from H.R. College. He has successfully cleared CFA Level I and is currently pursuing CFA Level II. With over five years of experience in equity market investing, he brings strong expertise in both technical and fundamental analysis. His areas of expertise include equity research, financial analysis, market evaluation, and identifying potential investment opportunities. He combines analytical thinking with a disciplined approach to understanding market trends and evaluating investment prospects."
+      "bio": "Manya Jain is a Finance graduate from H.R. College and a CFA Level II candidate, having successfully cleared Level I. With over five years of equity market experience, he specialises in fundamental and technical research, financial analysis, and identifying strategic investment opportunities."
     },
     {
       "slug": "manthan-surana",
       "name": "Manthan Surana",
       "role": "Associate",
-      "bio": "Manthan Surana is a second-year undergraduate pursuing a Bachelor’s degree in Financial Markets (BFM), and has been working on fundamental research for the past year. He has a strong interest in equity markets and company-level analysis, with a focus on understanding business models, financial performance, industry dynamics and management quality to evaluate businesses and identify long-term investment opportunities."
+      "bio": "Manthan Surana is a second-year BFM student with one year of experience in fundamental research. He has a keen interest in equity markets and company analysis, focusing on business models, financial performance, industry dynamics, and management quality to identify long-term investment opportunities."
     },
     {
       "slug": "ronish-mehta",
       "name": "Ronish Mehta",
       "role": "Associate",
-      "bio": "Ronish Mehta is in the third year of B.Sc. (Actuarial Science and Quantitative Finance) at IAQS, majoring in Quantitative Finance. With past experience in equity research, financial modelling and risk analytics, he focuses on understanding business models, financial performance, industry dynamics and management quality. He brings a quantitative, risk-aware approach to evaluating long-term investment opportunities and value creation."
+      "bio": "Ronish Mehta is in the third year of B.Sc. (Actuarial Science and Quantitative Finance) at IAQS, majoring in Quantitative Finance. With past experience in equity research, financial modelling, and risk analytics, he brings a quantitative, risk-aware approach to evaluating long-term investment opportunities."
     },
     {
       "slug": "vishal-choudhary",
       "name": "Vishal Choudhary",
       "role": "Associate",
-      "bio": "Vishal Choudhary is an Associate with a keen focus on financial markets, corporate analysis and investment research, combining analytical rigour with a fundamental understanding of businesses, industries and market dynamics."
+      "bio": "Vishal Choudhary is an Associate with a keen focus on financial markets, corporate analysis, and investment research, combining analytical rigour with a fundamental understanding of businesses, industries, and market dynamics."
     },
     {
       "slug": "trisha-jain",
       "name": "Trisha Jain",
       "role": "Associate",
-      "bio": "Trisha Jain is an aspiring finance professional with a CA Intermediate qualification, CFA Level I, and a Bachelor of Commerce background. She has approximately one year of CA articleship experience gaining exposure to financial, taxation, regulatory, M&A, valuation, international taxation and AIF setup and structuring."
+      "bio": "Trisha Jain is a finance professional with a CA Intermediate qualification, CFA Level I, and a Bachelor of Commerce degree, complemented by one year of professional experience in taxation, regulatory compliance, M&A, valuation, international taxation, and AIF setup and structuring."
     }
   ],
   "principles": [
