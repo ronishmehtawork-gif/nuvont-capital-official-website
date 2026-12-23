@@ -155,7 +155,7 @@ def person_card(person, prefix):
     return (
         f'<li class="person">{visual}'
         f'<h3 class="person-name">{escape(person["name"])}</h3>'
-        + (f'<p class="person-role">{escape(person["role"])}</p>' if person.get("role") else "")
+        + (f'<p class="person-role"><span>{escape(person["role"])}</span></p>' if person.get("role") else "")
         + (f'<p class="person-bio">{escape(person["bio"])}</p>' if person.get("bio") else "")
         + '</li>'
     )

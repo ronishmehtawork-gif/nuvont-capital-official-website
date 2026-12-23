@@ -327,7 +327,15 @@ html:not(.js) .slide { margin-bottom: 24px; }
 .portrait.placeholder { display: grid; place-items: center; }
 .portrait.placeholder span { font-family: var(--serif); font-size: 80px; line-height: 1; color: var(--sage); }
 .person-name { margin-top: 25px; font-size: 28px; line-height: 38px; font-weight: 500; }
-.person-role { margin-top: 0; font-family: var(--serif); font-size: 28px; line-height: 38px; font-weight: 400; color: var(--sage); }
+.person-role { --role-max: 28px; margin-top: 0; font-family: var(--serif); font-size: var(--role-max); line-height: 38px; font-weight: 400; color: var(--sage); }
+/* Every title sits on one line. Each is sized from the card width so the longest ("Investment Analyst & Compliance Associate") just fits,
+   and all titles share that one size, which keeps the rows even. */
+.person-role span { display: block; white-space: nowrap; font-optical-sizing: none; }
+@supports (width: 1cqw) {
+  .person-role { container-type: inline-size; }
+  /* The longest title is 19.57 em wide at this weight, so 20 leaves a little room. */
+  .person-role span { font-size: min(var(--role-max), calc(100cqw / 20)); }
+}
 .person-bio { max-width: 96%; min-height: 138px; margin-top: 14px; font-size: 16px; line-height: 23px; }
 
 /* ---------- Contact ---------- */
@@ -549,7 +557,7 @@ html:not(.js) .slide { margin-bottom: 24px; }
   .team-group-title:not(.visually-hidden) + .team { margin-top: 24px; }
   .portrait { width: calc(100% + 1px); aspect-ratio: 354 / 337; }
   .person-name { margin-top: 6px; font-size: 20px; line-height: 26px; }
-  .person-role { margin-top: 1px; font-size: 20px; line-height: 27px; }
+  .person-role { --role-max: 20px; margin-top: 1px; line-height: 27px; }
   .person-bio { max-width: 96%; min-height: 0; margin-top: 2px; font-size: 13px; line-height: 19px; }
 
   .contact-page { padding: 33px 0 39px; }
@@ -587,8 +595,12 @@ html:not(.js) .slide { margin-bottom: 24px; }
 @media (min-width: 560px) and (max-width: 820px) {
   .hero-img, .offer-hero-media img { aspect-ratio: 4 / 3; object-position: 50% 40%; }
   .split-img { aspect-ratio: 16 / 9; }
-  .team { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 24px; }
   .fact-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+/* Two team columns from large phones to small laptops, so each title still fits on one line at a readable size. */
+@media (min-width: 640px) and (max-width: 1199px) {
+  .team { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 24px; }
 }
 
 /* Very small phones: the 38px Ethos heading is one line on the 393px Figma frame but needs two below that. */
