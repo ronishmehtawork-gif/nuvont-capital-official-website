@@ -317,14 +317,18 @@ html:not(.js) .slide { margin-bottom: 24px; }
   font-size: 24px; line-height: 30px; font-weight: 500; text-transform: uppercase; color: var(--green);
 }
 .team-group-title:not(.visually-hidden) + .team { margin-top: 34px; }
-.team-compact { grid-auto-rows: auto; }
 .person { padding-bottom: 60px; }
+/* Name, title and bio line up across a row even when a long title wraps to two lines. */
+@supports (grid-template-rows: subgrid) {
+  .team { grid-auto-rows: auto; }
+  .person { display: grid; grid-row: span 4; grid-template-rows: subgrid; align-content: start; }
+}
 .portrait { width: 100%; aspect-ratio: 421 / 455; object-fit: cover; background: var(--cream); }
 .portrait.placeholder { display: grid; place-items: center; }
 .portrait.placeholder span { font-family: var(--serif); font-size: 80px; line-height: 1; color: var(--sage); }
 .person-name { margin-top: 25px; font-size: 28px; line-height: 38px; font-weight: 500; }
 .person-role { margin-top: 0; font-family: var(--serif); font-size: 28px; line-height: 38px; font-weight: 400; color: var(--sage); }
-.person-bio { max-width: 96%; margin-top: 14px; font-size: 16px; line-height: 23px; }
+.person-bio { max-width: 96%; min-height: 138px; margin-top: 14px; font-size: 16px; line-height: 23px; }
 
 /* ---------- Contact ---------- */
 .contact-page { padding: 67px 0 64px; }
@@ -540,13 +544,13 @@ html:not(.js) .slide { margin-bottom: 24px; }
   .team-page { padding: 33px 0 35px; }
   .page-title { font-size: 30px; line-height: 36px; font-weight: 500; }
   .team { grid-template-columns: 1fr; grid-auto-rows: auto; row-gap: 34px; margin-top: 32px; }
-  .person { padding-bottom: 0; }
+  .person { display: block; grid-row: auto; grid-template-rows: none; padding-bottom: 0; }
   .team-group-title:not(.visually-hidden) { margin-top: 40px; padding-top: 22px; font-size: 20px; line-height: 26px; }
   .team-group-title:not(.visually-hidden) + .team { margin-top: 24px; }
   .portrait { width: calc(100% + 1px); aspect-ratio: 354 / 337; }
   .person-name { margin-top: 6px; font-size: 20px; line-height: 26px; }
   .person-role { margin-top: 1px; font-size: 20px; line-height: 27px; }
-  .person-bio { max-width: 96%; margin-top: 2px; font-size: 13px; line-height: 19px; }
+  .person-bio { max-width: 96%; min-height: 0; margin-top: 2px; font-size: 13px; line-height: 19px; }
 
   .contact-page { padding: 33px 0 39px; }
   .contact-grid { display: flex; flex-direction: column; }

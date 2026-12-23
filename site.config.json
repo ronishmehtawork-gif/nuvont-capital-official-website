@@ -69,7 +69,8 @@
       "slug": "sanjay-patel",
       "name": "Sanjay Patel",
       "role": "Compliance Officer",
-      "group": "regulatory"
+      "group": "regulatory",
+      "bio": "Sanjay Patel is a seasoned financial services professional with experience across capital markets, portfolio management, and corporate governance. His board-level roles at Neminath Portfolio Management Services, India Capital Markets, and ICM Commodities give him a strong understanding of the regulatory environment."
     },
     {
       "slug": "jenil-jain",
@@ -83,7 +84,7 @@
       "name": "Yash Jain",
       "role": "Senior Investment Analyst",
       "group": "investment",
-      "bio": "Yash Jain is a Senior Investment Analyst with over five years of active equity investing experience. He holds a BBA in Finance from NMIMS, Mumbai, and specialises in company analysis, financial modelling, and valuation, complemented by technical analysis. His disciplined, research-led approach assesses business quality and long-term value."
+      "bio": "Yash Jain is a Senior Investment Analyst with over five years of active equity investing experience. He holds a BBA in Finance from NMIMS, Mumbai, and specialises in company analysis, financial modelling, valuation, and technical analysis, with a disciplined, research-led approach."
     },
     {
       "slug": "manya-jain",

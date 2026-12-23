@@ -179,8 +179,7 @@ def team_cards(prefix):
         out.append(
             f'<section class="team-group" aria-labelledby="{title_id}">'
             f'<h2 id="{title_id}" class="{title_class}">{escape(group["heading"])}</h2>'
-            f'<ul class="{"team" if any(p.get("bio") for p in people) else "team team-compact"}">\n'
-            + "\n".join(person_card(p, prefix) for p in people) + '\n</ul></section>'
+            f'<ul class="team">\n' + "\n".join(person_card(p, prefix) for p in people) + '\n</ul></section>'
         )
     return "\n".join(out)
 
