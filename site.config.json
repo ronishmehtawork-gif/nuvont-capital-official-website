@@ -19,7 +19,7 @@
     ],
     "email": "contact@nuvontcapital.com",
     "grievance_name": "Vanil Mehta",
-    "grievance_title": "Founder & CEO",
+    "grievance_title": "Founder & Chief Executive Officer",
     "phone_display": "+91\u00a098190\u00a061857",
     "phone_link": "+919819061857",
     "maps_url": "https://www.google.com/maps/search/?api=1&query=Remi+Commercio%2C+Off+Veera+Desai+Road%2C+Andheri+West%2C+Mumbai+400053"
@@ -38,65 +38,86 @@
     "_note": "Where Contact-page enquiries go. Leave sheet_endpoint empty and the form opens a pre-filled email as before. Paste the Google Apps Script web app address (https://script.google.com/macros/s/.../exec) and enquiries are written to your Google Sheet instead, followed by a thank-you message. See docs/CONTACT-FORM-SETUP.md.",
     "sheet_endpoint": "https://script.google.com/macros/s/AKfycbyKPfhLW7JuaAZWiXNJ97II-S_0MI-LewrA0ikycM6SLHGZNBcY5X7S_V_Lcd_6WrmuEA/exec"
   },
+  "team_groups": [
+    { "key": "leadership", "heading": "Leadership", "show_heading": false },
+    { "key": "regulatory", "heading": "Regulatory & Compliance", "show_heading": true },
+    { "key": "investment", "heading": "Investment Team", "show_heading": true }
+  ],
   "team": [
     {
       "slug": "vanil-mehta",
       "name": "Vanil Mehta",
-      "role": "Founder & CEO",
+      "role": "Founder & Chief Executive Officer",
+      "group": "leadership",
       "bio": "Vanil Mehta brings 10 years of investing experience managing the family office portfolio. An MBA graduate with advanced financial training, he specialises in deep-dive fundamental research and has a keen eye for scalable businesses."
     },
     {
       "slug": "rahil-mehta",
       "name": "Rahil Mehta",
-      "role": "Founder & CIO",
+      "role": "Founder & Chief Investment Officer",
+      "group": "leadership",
       "bio": "Rahil Mehta holds a Master’s degree and has pursued five equity-specific fundamental courses. With over five years of active investment management, he brings a sharp analytical edge, sectoral insights, and a strong focus on capital preservation with growth."
     },
     {
       "slug": "mihir-singhvi",
       "name": "Mihir Singhvi",
-      "role": "COO",
+      "role": "Chief Operating Officer",
+      "group": "leadership",
       "bio": "Mihir Singhvi holds an MBA in Finance from Atlas SkillTech University and brings experience across global financial institutions and investment roles."
+    },
+    {
+      "slug": "sanjay-patel",
+      "name": "Sanjay Patel",
+      "role": "Compliance Officer",
+      "group": "regulatory"
     },
     {
       "slug": "jenil-jain",
       "name": "Jenil Jain",
-      "role": "Analyst",
+      "role": "Investment Analyst & Compliance Associate",
+      "group": "investment",
       "bio": "Jenil Jain holds a BBA in Finance from NMIMS, with over seven years of equity market experience. His expertise spans SME investments, fundamental research, SEBI regulatory frameworks, AIF documentation, and legal compliance, backed by a disciplined, data-driven approach."
     },
     {
       "slug": "yash-jain",
       "name": "Yash Jain",
-      "role": "Analyst",
-      "bio": "Yash Jain is an Analyst with over five years of active equity investing experience. He holds a BBA in Finance from NMIMS, Mumbai, and specialises in company analysis, financial modelling, and valuation, complemented by technical analysis. His disciplined, research-led approach assesses business quality and long-term value."
+      "role": "Senior Investment Analyst",
+      "group": "investment",
+      "bio": "Yash Jain is a Senior Investment Analyst with over five years of active equity investing experience. He holds a BBA in Finance from NMIMS, Mumbai, and specialises in company analysis, financial modelling, and valuation, complemented by technical analysis. His disciplined, research-led approach assesses business quality and long-term value."
     },
     {
       "slug": "manya-jain",
       "name": "Manya Jain",
-      "role": "Analyst",
+      "role": "Senior Investment Analyst",
+      "group": "investment",
       "bio": "Manya Jain is a Finance graduate from H.R. College and a CFA Level II candidate, having successfully cleared Level I. With over five years of equity market experience, he specialises in fundamental and technical research, financial analysis, and identifying strategic investment opportunities."
     },
     {
       "slug": "manthan-surana",
       "name": "Manthan Surana",
-      "role": "Associate",
+      "role": "Investment Analyst",
+      "group": "investment",
       "bio": "Manthan Surana is a second-year BFM student with one year of experience in fundamental research. He has a keen interest in equity markets and company analysis, focusing on business models, financial performance, industry dynamics, and management quality to identify long-term investment opportunities."
     },
     {
       "slug": "ronish-mehta",
       "name": "Ronish Mehta",
-      "role": "Associate",
+      "role": "Investment Analyst & Technology Associate",
+      "group": "investment",
       "bio": "Ronish Mehta is in the third year of B.Sc. (Actuarial Science and Quantitative Finance) at IAQS, majoring in Quantitative Finance. With past experience in equity research, financial modelling, and risk analytics, he brings a quantitative, risk-aware approach to evaluating long-term investment opportunities."
     },
     {
       "slug": "vishal-choudhary",
       "name": "Vishal Choudhary",
-      "role": "Associate",
-      "bio": "Vishal Choudhary is an Associate with a keen focus on financial markets, corporate analysis, and investment research, combining analytical rigour with a fundamental understanding of businesses, industries, and market dynamics."
+      "role": "Investment Analyst",
+      "group": "investment",
+      "bio": "Vishal Choudhary is an Investment Analyst with a keen focus on financial markets, corporate analysis, and investment research, combining analytical rigour with a fundamental understanding of businesses, industries, and market dynamics."
     },
     {
       "slug": "trisha-jain",
       "name": "Trisha Jain",
-      "role": "Associate",
+      "role": "Associate Investment Analyst",
+      "group": "investment",
       "bio": "Trisha Jain is a finance professional with a CA Intermediate qualification, CFA Level I, and a Bachelor of Commerce degree, complemented by one year of professional experience in taxation, regulatory compliance, M&A, valuation, international taxation, and AIF setup and structuring."
     }
   ],

@@ -143,23 +143,44 @@ def logo(prefix, kind="dark"):
             f'width="{width}" height="{height}">')
 
 
+def person_card(person, prefix):
+    real = first_asset("team", person["slug"], ["jpg", "jpeg", "png", "webp"])
+    if real:
+        visual = (f'<img class="portrait" src="{prefix}{real}" '
+                  f'alt="Portrait of {escape(person["name"])}" loading="lazy" width="842" height="910">')
+    else:
+        initials = "".join(word[0] for word in person["name"].split())
+        visual = (f'<div class="portrait placeholder" aria-hidden="true">'
+                  f'<span>{escape(initials)}</span></div>')
+    return (
+        f'<li class="person">{visual}'
+        f'<h3 class="person-name">{escape(person["name"])}</h3>'
+        + (f'<p class="person-role">{escape(person["role"])}</p>' if person.get("role") else "")
+        + (f'<p class="person-bio">{escape(person["bio"])}</p>' if person.get("bio") else "")
+        + '</li>'
+    )
+
+
 def team_cards(prefix):
-    out = []
+    """Team members in the groups listed in config `team_groups`, in that order."""
+    groups = CONFIG["team_groups"]
+    known = {g["key"] for g in groups}
     for person in CONFIG["team"]:
-        real = first_asset("team", person["slug"], ["jpg", "jpeg", "png", "webp"])
-        if real:
-            visual = (f'<img class="portrait" src="{prefix}{real}" '
-                      f'alt="Portrait of {escape(person["name"])}" loading="lazy" width="842" height="910">')
-        else:
-            initials = "".join(word[0] for word in person["name"].split())
-            visual = (f'<div class="portrait placeholder" aria-hidden="true">'
-                      f'<span>{escape(initials)}</span></div>')
+        if person.get("group") not in known:
+            raise SystemExit(f"team member {person['name']!r} has no valid group (use one of {sorted(known)})")
+    out = []
+    for group in groups:
+        people = [p for p in CONFIG["team"] if p["group"] == group["key"]]
+        if not people:
+            continue
+        title_id = f'team-{group["key"]}'
+        shown = group.get("show_heading", True)
+        title_class = "team-group-title" + ("" if shown else " visually-hidden")
         out.append(
-            f'<li class="person">{visual}'
-            f'<h2 class="person-name">{escape(person["name"])}</h2>'
-            + (f'<p class="person-role">{escape(person["role"])}</p>' if person.get("role") else "")
-            + (f'<p class="person-bio">{escape(person["bio"])}</p>' if person.get("bio") else "")
-            + '</li>'
+            f'<section class="team-group" aria-labelledby="{title_id}">'
+            f'<h2 id="{title_id}" class="{title_class}">{escape(group["heading"])}</h2>'
+            f'<ul class="{"team" if any(p.get("bio") for p in people) else "team team-compact"}">\n'
+            + "\n".join(person_card(p, prefix) for p in people) + '\n</ul></section>'
         )
     return "\n".join(out)
 
