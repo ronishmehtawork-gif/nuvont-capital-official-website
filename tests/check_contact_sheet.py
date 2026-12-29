@@ -11,6 +11,7 @@ Screenshots go to SHOTS_DIR (default .tmp/shots).
 import functools
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -156,7 +157,13 @@ def check_site(copy):
     SHOTS.mkdir(parents=True, exist_ok=True)
 
     html = (copy / "dist" / "contact" / "index.html").read_text(encoding="utf-8")
-    expect("connect-src https://script.google.com https://script.googleusercontent.com;" in html,
+    # Sending is allowed to Google's script addresses only. When visitor counting is on, the policy may also
+    # name the Google Analytics addresses, and nothing else.
+    sending = set(re.search(r"connect-src ([^;]*);", html).group(1).split())
+    sheet_hosts = {"https://script.google.com", "https://script.googleusercontent.com"}
+    counting_hosts = {"https://*.google-analytics.com", "https://*.analytics.google.com",
+                      "https://*.googletagmanager.com"}
+    expect(sheet_hosts <= sending and sending - sheet_hosts in (set(), counting_hosts),
            "site: the policy must allow only Google's script addresses for sending")
     expect("form-action 'none'" in html and "mailto:" not in html.split("<form")[1].split(">")[0],
            "site: the form must not point anywhere itself")

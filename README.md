@@ -3,8 +3,8 @@
 Official public website of Nuvont Capital Management Private Limited, served at
 https://nuvontcapital.com from GitHub Pages. A GoDaddy hosting build is kept ready as a fallback
 (see `docs/HOSTING.md`). Static HTML, CSS and a little JavaScript.
-No server, database, cookies set by the company, analytics or third-party
-fonts. The design follows the Figma board "Nuvont Capital Management - Review"
+No server, database or third-party fonts. Visitor counting (Google Analytics 4, plus an optional
+Search Console tag) is off unless it is switched on in `site.config.json`; see `docs/ANALYTICS.md`. The design follows the Figma board "Nuvont Capital Management - Review"
 (desktop 1512 and phone 393 frames). Fonts: Source Serif 4 (headings) and Jost
 (text), both self-hosted. The Contact page enquiry form either opens a pre-filled
 email (no sheet address set) or, once `contact_form.sheet_endpoint` is set, saves each

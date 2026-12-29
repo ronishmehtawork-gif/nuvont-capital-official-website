@@ -6,7 +6,8 @@
     "custom_domain": "nuvontcapital.com",
     "canonical_origin": "https://nuvontcapital.com",
     "last_updated": "21 December 2026",
-    "copyright_year": "2026"
+    "copyright_year": "2026",
+    "privacy_last_updated": "21 December 2026"
   },
   "company": {
     "legal_name": "Nuvont Capital Management Private Limited",
@@ -37,6 +38,11 @@
   "contact_form": {
     "_note": "Where Contact-page enquiries go. Leave sheet_endpoint empty and the form opens a pre-filled email as before. Paste the Google Apps Script web app address (https://script.google.com/macros/s/.../exec) and enquiries are written to your Google Sheet instead, followed by a thank-you message. See docs/CONTACT-FORM-SETUP.md.",
     "sheet_endpoint": "https://script.google.com/macros/s/AKfycbyKPfhLW7JuaAZWiXNJ97II-S_0MI-LewrA0ikycM6SLHGZNBcY5X7S_V_Lcd_6WrmuEA/exec"
+  },
+  "analytics": {
+    "_note": "Visitor counting is off while ga4_measurement_id is empty. Fill both values from Google (see docs/ANALYTICS.md), then rebuild and publish. search_console_verification is only the code from Google's HTML tag method, not the whole tag.",
+    "ga4_measurement_id": "",
+    "search_console_verification": ""
   },
   "team_groups": [
     { "key": "leadership", "heading": "Leadership", "show_heading": false },

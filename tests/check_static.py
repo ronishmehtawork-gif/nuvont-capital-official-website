@@ -13,7 +13,8 @@ ROOT = Path(__file__).resolve().parent.parent
 CONFIG = json.loads((ROOT / "site.config.json").read_text(encoding="utf-8"))
 CO = CONFIG["company"]
 sys.path.insert(0, str(ROOT))
-from build import CSP, DIST, FORM_ENDPOINT, GODADDY, PAGES, PUB, REGISTERED  # noqa: E402
+from build import (ANALYTICS_ON, CSP, DIST, FORM_ENDPOINT, GA_ID, GODADDY, GSC_CODE, PAGES, PUB,  # noqa: E402
+                   REGISTERED)
 
 errors = []
 checked = {"pages": 0, "links": 0, "files": 0}
@@ -476,6 +477,33 @@ def check_production():
             fail(str(path.relative_to(ROOT)), "points at the preview host instead of the official domain")
 
 
+def check_visitor_counting():
+    """Counting visits must match what the Privacy page tells visitors, and must be off or on everywhere."""
+    privacy = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", (DIST / "privacy" / "index.html").read_text(encoding="utf-8")))
+    loader = DIST / "assets" / "js" / "analytics.js"
+    tagged = [p.relative_to(DIST).as_posix() for p in DIST.rglob("*.html") if "analytics.js" in p.read_text(encoding="utf-8")]
+    verified = [p.relative_to(DIST).as_posix() for p in DIST.rglob("*.html")
+                if 'name="google-site-verification"' in p.read_text(encoding="utf-8")]
+    pages = {p.relative_to(DIST).as_posix() for p in DIST.rglob("*.html")}
+    if ANALYTICS_ON:
+        if "Google Analytics" not in privacy or "no accounts, analytics tools" in privacy:
+            fail("privacy", "visitor counting is on but the Privacy page does not say so")
+        if not loader.exists() or GA_ID not in loader.read_text(encoding="utf-8"):
+            fail("analytics.js", "missing or does not carry the measurement ID")
+        if set(tagged) != pages:
+            fail("site", f"every page must load analytics.js: missing on {sorted(pages - set(tagged))}")
+    else:
+        if loader.exists() or tagged:
+            fail("site", "visitor counting is off but analytics.js is still present or loaded")
+        if "no accounts, analytics tools" not in privacy:
+            fail("privacy", "visitor counting is off but the Privacy page does not say there are no analytics tools")
+    if GSC_CODE:
+        if verified != ["index.html"]:
+            fail("site", f"the Search Console tag must be on the home page only, found on {verified}")
+    elif verified:
+        fail("site", "a Search Console tag is present but no code is set")
+
+
 def main():
     if not DIST.is_dir():
         sys.exit("Run build.py first.")
@@ -484,6 +512,7 @@ def main():
         check_page(path)
     check_scripts_and_styles()
     check_required_content()
+    check_visitor_counting()
     if errors:
         print(f"FAILED: {len(errors)} problem(s)")
         for line in errors:

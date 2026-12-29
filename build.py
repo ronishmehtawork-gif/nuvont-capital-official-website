@@ -68,10 +68,30 @@ FORM_ENDPOINT = FORM.get("sheet_endpoint", "").strip()
 if FORM_ENDPOINT and not re.fullmatch(r"https://script\.google\.com/macros/s/[A-Za-z0-9_-]+/exec", FORM_ENDPOINT):
     raise SystemExit("contact_form.sheet_endpoint must be the Google Apps Script web app address, like "
                      "https://script.google.com/macros/s/XXXX/exec. Nothing was built.")
+# Visitor counting is OFF until a Google Analytics 4 measurement ID is put in site.config.json
+# (analytics.ga4_measurement_id). The Search Console code only proves to Google that the site is ours.
+# When counting is on, the policy below lets in exactly the Google addresses Google Analytics needs.
+ANALYTICS = CONFIG.get("analytics", {})
+GA_ID = ANALYTICS.get("ga4_measurement_id", "").strip()
+GSC_CODE = ANALYTICS.get("search_console_verification", "").strip()
+if GA_ID and not re.fullmatch(r"G-[A-Z0-9]{6,14}", GA_ID):
+    raise SystemExit("analytics.ga4_measurement_id must look like G-XXXXXXXXXX (Google Analytics > Admin > Data "
+                     "streams). Nothing was built.")
+if GSC_CODE and not re.fullmatch(r"[A-Za-z0-9_-]{20,100}", GSC_CODE):
+    raise SystemExit("analytics.search_console_verification must be only the code from Google's HTML tag "
+                     "method (the content=\"...\" part). Nothing was built.")
+ANALYTICS_ON = bool(GA_ID) and PUB["indexable"]
+_connect = (["https://script.google.com", "https://script.googleusercontent.com"] if FORM_ENDPOINT else []) + (
+    ["https://*.google-analytics.com", "https://*.analytics.google.com", "https://*.googletagmanager.com"]
+    if ANALYTICS_ON else [])
 CSP = (
-    "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; "
-    + ("connect-src https://script.google.com https://script.googleusercontent.com; form-action 'none'; "
-       if FORM_ENDPOINT else "connect-src 'none'; form-action mailto:; ")
+    "default-src 'none'; "
+    + "script-src 'self'" + (" https://www.googletagmanager.com" if ANALYTICS_ON else "") + "; "
+    + "style-src 'self'; "
+    + "img-src 'self'" + (" https://*.google-analytics.com https://*.googletagmanager.com" if ANALYTICS_ON else "") + "; "
+    + "font-src 'self'; "
+    + "connect-src " + (" ".join(_connect) if _connect else "'none'") + "; "
+    + ("form-action 'none'; " if FORM_ENDPOINT else "form-action mailto:; ")
     + "object-src 'none'; base-uri 'none'; upgrade-insecure-requests"
 )
 
@@ -355,10 +375,60 @@ def intro(prefix):
 </div>"""
 
 
+def analytics_tag(prefix):
+    return f'<script src="{prefix}assets/js/analytics.js" defer></script>\n' if ANALYTICS_ON else ""
+
+
+def write_analytics_script():
+    """The Google Analytics loader. It is a file of its own (the site allows no inline scripts) and only
+    counts visits to nuvontcapital.com itself, never a preview, a local copy or a test."""
+    if not ANALYTICS_ON:
+        return
+    write(DIST / "assets" / "js" / "analytics.js", f"""/* Google Analytics 4. Written by build.py from site.config.json (analytics.ga4_measurement_id). */
+(function () {{
+  "use strict";
+  var ID = "{GA_ID}";
+  if (!/(^|\\.)nuvontcapital\\.com$/.test(location.hostname)) return;
+  window.dataLayer = window.dataLayer || [];
+  function gtag() {{ window.dataLayer.push(arguments); }}
+  gtag("consent", "default", {{ ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied", analytics_storage: "granted" }});
+  gtag("js", new Date());
+  gtag("config", ID, {{ allow_google_signals: false, allow_ad_personalization_signals: false }});
+  var s = document.createElement("script");
+  s.async = true;
+  s.src = "https://www.googletagmanager.com/gtag/js?id=" + ID;
+  document.head.appendChild(s);
+}})();
+""")
+
+
+def privacy_collect():
+    """The Privacy page paragraphs about what the website collects; they change when counting is on."""
+    if not ANALYTICS_ON:
+        return ("<p>This website has no accounts, analytics tools, advertising trackers, or cookies set by the "
+                "Company. Fonts, images, and scripts are served from the website itself.</p>")
+    ext = ('target="_blank" rel="noopener noreferrer"')
+    hid = '<span class="visually-hidden"> (opens in a new tab)</span>'
+    text = ("<p>This website has no accounts or advertising trackers. Fonts and images are served from the "
+            "website itself.</p>"
+            "<p>We use Google Analytics, a service of Google, to count visits and to see which pages are read. "
+            "It sets cookies in your browser and sends Google information such as the pages you view, how you "
+            "arrived, your approximate location, and your device and browser type. It does not receive your name "
+            "or contact details. We have switched off Google&rsquo;s advertising features for this website. You "
+            f'can stop Google Analytics collecting data about your visits by installing the <a href="https://tools.google.com/dlpage/gaoptout" {ext}>Google Analytics opt-out browser add-on{hid}</a>, '
+            f'and you can read <a href="https://policies.google.com/technologies/partner-sites" {ext}>how Google uses information from sites that use its services{hid}</a>.</p>')
+    if GSC_CODE:
+        text += ("<p>We also use Google Search Console, which tells us how this website appears in Google Search. "
+                 "It collects nothing from visitors to this website.</p>")
+    return text
+
+
 def document(*, title, description, canonical, prefix, active, body, page_class, page_key, indexable):
     home_href = prefix or "./"
     robots = "index, follow" if indexable else "noindex, nofollow"
     origin = PUB["canonical_origin"]
+    gsc_tag = (f'<meta name="google-site-verification" content="{GSC_CODE}">\n'
+               if GSC_CODE and page_key == "home" else "")
     canonical_tags = ""
     if canonical is not None:
         url = f"{origin}/{canonical}"
@@ -374,7 +444,7 @@ def document(*, title, description, canonical, prefix, active, body, page_class,
 <title>{escape(title)}</title>
 <meta name="description" content="{escape(description)}">
 <meta name="robots" content="{robots}">
-{canonical_tags}
+{gsc_tag}{canonical_tags}
 <meta property="og:type" content="website">
 <meta property="og:locale" content="en_IN">
 <meta property="og:site_name" content="{escape(CO['brand'])}">
@@ -393,7 +463,7 @@ def document(*, title, description, canonical, prefix, active, body, page_class,
 <link rel="stylesheet" href="{prefix}assets/css/styles.css">
 <script src="{prefix}assets/js/boot.js"></script>
 <script src="{prefix}assets/js/site.js" defer></script>
-</head>
+{analytics_tag(prefix)}</head>
 <body class="{page_class}">
 {intro(prefix)}
 {header(prefix, active, home_href, page_key)}
@@ -465,6 +535,8 @@ def fill(template, prefix):
         "grievance_name": escape(CO["grievance_name"]),
         "grievance_title": escape(CO["grievance_title"]),
         "last_updated": PUB["last_updated"],
+        "privacy_updated": PUB.get("privacy_last_updated", PUB["last_updated"]),
+        "privacy_collect": privacy_collect(),
         "team_cards": team_cards(prefix),
         "beacon_lenses": beacon_lenses(),
         "principle_slides": principle_slides(prefix),
@@ -521,6 +593,7 @@ def build():
         shutil.rmtree(DIST)
     DIST.mkdir()
     copy_assets()
+    write_analytics_script()
 
     for key, path, title, description, active in PAGES:
         prefix = "../" * path.count("/")
